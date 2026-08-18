@@ -104,7 +104,7 @@ HTML 打印需要系统已安装 Chromium 系浏览器：
 
 没有可用浏览器时，HTML 任务会返回 renderer-unavailable。Headless 主机也必须自行安装 Chrome 或 Chromium。
 
-Office 文件不会由 PrintBridge 自带转换器处理：Windows 需要对应的 Microsoft Office 应用，macOS/Linux 需要 LibreOffice。Linux 打印还需要系统已安装并启用 CUPS。
+Office 文件不会由 PrintBridge 自带转换器处理：Windows 按格式依次尝试对应的 Microsoft Office、WPS Office、LibreOffice 应用，macOS/Linux 需要 LibreOffice。WPS 必须允许 PrintBridge 创建并确认独立进程；否则会尝试下一个转换器。Linux 打印还需要系统已安装并启用 CUPS。
 
 ## 远程任务轮询
 

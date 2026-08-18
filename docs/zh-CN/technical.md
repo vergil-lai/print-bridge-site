@@ -76,7 +76,7 @@ JSSDK 输入使用 camelCase，发送给本机 Agent 时转换为 snake_case。
 
 HTML 页面和所有子资源只允许使用公开 HTTP/HTTPS 地址；本机、私网和 `file:` 资源会被拒绝。HTML 渲染依赖系统浏览器：Windows 按 Edge → Chrome → Chromium 查找，macOS/Linux 按 Chrome → Chromium 查找。
 
-Windows Office 转换分别调用 Microsoft Word、Excel、PowerPoint；macOS/Linux 使用 LibreOffice。单次转换最长 120 秒。Windows 转换超时时只清理当前任务启动的 Office 实例。
+Windows Office 转换按格式依次尝试 Microsoft Office、WPS Office、LibreOffice；macOS/Linux 使用 LibreOffice。仅当转换器不可用、无法确认新建进程归当前任务所有，或必要的自动化安全控制不可用时才回退；文档打开、转换、超时和 PDF 校验失败不会回退。单次转换最长 120 秒。Windows 只关闭经 PID、启动时间和进程名确认由当前任务启动的实例，不会复用或关闭用户已有的 Office/WPS 进程。若 WPS 单组件模式持续复用已有进程，可以尝试多组件安装模式。
 
 ## 配置示例
 
@@ -160,7 +160,7 @@ print-bridge app language zh-CN
 print-bridge serve
 ```
 
-`status`、内存日志、连接测试和测试打印等在线命令要求 Agent 正在运行。`doctor` 只检查本机配置、目录权限、IPC、端口、打印机、浏览器、Office/LibreOffice、远程配置和 Headless systemd 环境，不会连接远程服务器、提交打印或修改配置。
+`status`、内存日志、连接测试和测试打印等在线命令要求 Agent 正在运行。`doctor` 只检查本机配置、目录权限、IPC、端口、打印机、浏览器、Office 转换器、远程配置和 Headless systemd 环境，不会启动 Office、连接远程服务器、提交打印或修改配置。Office 检查拆分为 `office.docx`、`office.xlsx`、`office.pptx`，实际激活和转换能力由任务运行时验证。
 
 稳定退出码：参数错误 2、Agent 未运行 3、权限错误 4、冲突 5；`doctor` 有 FAIL 时返回 1，只有 WARN 时仍返回 0。
 

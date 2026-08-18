@@ -104,7 +104,7 @@ HTML printing requires an installed Chromium-family browser:
 
 Without a supported browser, HTML tasks return renderer-unavailable. Headless hosts must also install Chrome or Chromium.
 
-PrintBridge does not bundle an Office converter. Windows requires the corresponding Microsoft Office application; macOS and Linux require LibreOffice. Linux printing also requires CUPS to be installed and enabled.
+PrintBridge does not bundle an Office converter. Windows tries the corresponding Microsoft Office, WPS Office, and LibreOffice application in that order; macOS and Linux require LibreOffice. WPS must let PrintBridge create and prove ownership of an independent process, otherwise the next converter is tried. Linux printing also requires CUPS to be installed and enabled.
 
 ## Remote Task Polling
 

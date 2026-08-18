@@ -76,7 +76,7 @@ The JSSDK accepts camelCase input and serializes it to snake_case for the local 
 
 HTML pages and all subresources may only use public HTTP/HTTPS addresses. Local, private-network, and `file:` resources are rejected. Browser discovery is Edge → Chrome → Chromium on Windows and Chrome → Chromium on macOS/Linux.
 
-Windows Office conversion calls Microsoft Word, Excel, or PowerPoint. macOS/Linux use LibreOffice. Conversion is limited to 120 seconds. On Windows, a timeout only cleans up Office processes started by the current task.
+Windows Office conversion tries the matching Microsoft Office, WPS Office, and LibreOffice application in that order; macOS/Linux use LibreOffice. Fallback occurs only when a converter is unavailable, ownership of a newly created process cannot be proven, or required automation security controls are unavailable. Document-open, conversion, timeout, and PDF-validation failures do not fall back. Conversion is limited to 120 seconds. Windows closes only an instance proven by PID, start time, and process name to have been created by the current task; existing user Office/WPS processes are neither reused nor closed. A multi-component WPS installation can be tried if single-component mode continually reuses an existing process.
 
 ## Configuration Example
 
@@ -160,7 +160,7 @@ print-bridge app language en-US
 print-bridge serve
 ```
 
-Online commands such as `status`, in-memory logs, connection tests, and test printing require a running Agent. `doctor` only checks local configuration, directory permissions, IPC, ports, printers, browsers, Office/LibreOffice, remote configuration, and the Headless systemd environment. It does not connect to the remote task server, submit print jobs, or modify configuration.
+Online commands such as `status`, in-memory logs, connection tests, and test printing require a running Agent. `doctor` only checks local configuration, directory permissions, IPC, ports, printers, browsers, Office converters, remote configuration, and the Headless systemd environment. It does not launch Office, connect to the remote task server, submit print jobs, or modify configuration. Office checks are split into `office.docx`, `office.xlsx`, and `office.pptx`; actual activation and conversion capability are verified when a task runs.
 
 Stable exit codes are 2 for invalid arguments, 3 when the Agent is not running, 4 for permission errors, and 5 for conflicts. `doctor` returns 1 when it finds a FAIL and still returns 0 for WARN-only results.
 
