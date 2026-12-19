@@ -4,6 +4,9 @@ titleTemplate: false
 layout: home
 heroCarousel: true
 description: PrintBridge is an open-source local print agent for Windows, macOS and Linux. Print PDFs, HTML, Office files, receipts and labels silently from JavaScript.
+head:
+    - [meta, { name: google-site-verification, content: "Pi2rbog_71UK2Es09H29fTDPadNJ8x10QibPxcepLvo" }]
+    - [meta, { name: msvalidate.01, content: "D5F2343D6E40478CF693FA625A5B15A8" }]
 
 hero:
     name: "PrintBridge"
