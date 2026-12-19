@@ -2,9 +2,9 @@
 description: 配置 PrintBridge 远程任务，让本机 Agent 定时从业务服务器拉取任务、自动打印，并上报 accepted、success 或 failed 状态。
 ---
 
-# 远程任务
+# 远程自动打印与 HTTP 任务轮询
 
-远程任务适合“业务服务器集中生成打印任务，本地 Agent 自动拉取并打印”的场景。它和浏览器 SDK 是两条入口：SDK 由网页主动连接本机 Agent；远程任务由本机 Agent 定时访问业务服务器。
+即使浏览器已关闭，PrintBridge 也能自动打印新订单。业务服务器生成任务，门店或仓库的 Agent 通过 HTTP 定时拉取任务并打印。无人值守的 Linux 主机可参考 [Headless 部署指南](./deployment.md)。如果需要在网页上点击打印，请使用 [JavaScript SDK](./sdk.md)。
 
 ## 工作方式
 

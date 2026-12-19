@@ -2,9 +2,9 @@
 description: Configure PrintBridge remote tasks so local Agents can poll a business server, print queued jobs, and report accepted, success, or failed status.
 ---
 
-# Remote Tasks
+# Automate Remote Printing with HTTP Polling
 
-Remote tasks are for the pattern where a business server creates print jobs centrally and local Agents automatically pull and print them. This is a separate entry point from the browser SDK: the SDK is initiated by a web page connecting to the local Agent, while remote tasks are initiated by the local Agent polling the business server.
+PrintBridge can print orders while the browser is closed. Your server queues the jobs, and an Agent at the store or warehouse polls for them over HTTP. For unattended Linux hosts, see [Headless deployment](./deployment.md). To print directly from a web page, use the [JavaScript SDK](./sdk.md).
 
 ## How It Works
 

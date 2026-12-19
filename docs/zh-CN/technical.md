@@ -1,12 +1,14 @@
 ---
-description: PrintBridge v0.2.0 技术文档，说明 Desktop/Headless 架构、WebSocket 协议、本地 IPC、CLI、配置和打印边界。
+description: PrintBridge 技术文档，说明 Desktop/Headless 架构、WebSocket 协议、本地 IPC、CLI、配置和打印边界。
 ---
 
-# 技术文档
+# 本地打印代理架构与 WebSocket 打印协议
 
-## v0.2.0 架构
+本文说明 Desktop 和 Linux Headless 共用的架构。当前发布版本和安装包见[下载页](./download.md)。
 
-PrintBridge v0.2.0 采用 Cargo workspace，将模型、功能命令、运行时和最终产品分开：
+## Desktop 与 Headless 架构
+
+PrintBridge 采用 Cargo workspace，将模型、功能命令、运行时和最终产品分开：
 
 ```text
 PrintBridge/

@@ -2,21 +2,19 @@
 description: PrintBridge 快速开始指南，从安装本机 Agent、配置打印机和白名单，到安装 SDK 并发送第一单打印任务。
 ---
 
-# 快速开始
+# 如何在浏览器中静默打印 PDF
 
-这一页从下载安装到完成第一单打印，帮你确认 PrintBridge Agent、白名单和 SDK 都已经连通。
+安装本机 Agent 并允许业务页面的 Origin 后，调用 `print-bridge-sdk` 就能将 PDF 提交到默认打印机，无需打开浏览器打印对话框。也可以先用[在线示例](../demo.md)测试连接。
 
-## 为什么需要 PrintBridge
+## 网页打印、SDK 静默打印和远程任务怎么选？
 
-现代浏览器不能直接访问本地打印机。
+| 业务场景 | 打印方式 | 如何触发 |
+| --- | --- | --- |
+| 用户需要预览页面、手动选择打印机 | `window.print()` | 浏览器打开打印对话框，由用户确认。 |
+| 收银结账后打印小票，或仓库扫码后打印面单 | [PrintBridge JavaScript SDK](./sdk.md) | 网页通过 WebSocket 向已安装的 Agent 发送任务，Agent 直接提交到指定打印机，无需弹窗。 |
+| 门店关闭业务页面后仍需自动打印新订单 | [PrintBridge 远程任务](./remote-tasks.md) | Agent 通过 HTTP 定时向业务服务器拉取任务，执行打印并上报状态。 |
 
-PrintBridge 在你的 Web 应用和打印机之间提供一个安全的本机打印代理。
-
-### 和传统 Web 打印控件的区别
-
-PrintBridge 不是传统意义上的 Web 打印控件。C-Lodop / Lodop 更擅长打印设计、套打、表格、条码和页面内容打印；PrintBridge 更关注开源本地打印代理、远程任务轮询、原始打印指令（Raw Commands）、CLI 运维和可私有化集成。
-
-如果业务系统已经生成好 PDF、图片、Office 文件或 ESC/POS、TSPL、ZPL、EPL、PCL 等设备指令，PrintBridge 会更像一个稳定、可审计、可改造的本机打印桥接层。
+下文演示 JavaScript SDK 接入流程。正在使用 C-Lodop 或 QZ Tray 的系统，可先查看[迁移常见问题](../faq.md)，评估现有模板需要哪些调整。
 
 ### 工作方式
 
@@ -93,6 +91,8 @@ yarn add print-bridge-sdk
 
 ## 5. 发送第一单打印
 
+以下代码会向默认打印机提交一份 [A4 示例 PDF](https://printbridge.vergil.page/demo/printbridge-a4-sample.pdf)。运行前请先确认纸张和打印机。
+
 ```ts
 import { PrintBridgeClient } from 'print-bridge-sdk';
 
@@ -105,13 +105,8 @@ await client.connect();
 
 await client.print({
   type: 'pdf',
-  printerName: 'Label Printer',
-  fileUrl: 'https://example.com/label.pdf',
+  fileUrl: 'https://printbridge.vergil.page/demo/printbridge-a4-sample.pdf',
   copies: 1,
-  paper: {
-    widthMm: 60,
-    heightMm: 40,
-  },
 });
 ```
 

@@ -5,7 +5,7 @@ import test from 'node:test'
 const scriptPath = new URL('../docs/public/install.ps1', import.meta.url)
 const englishDownloadPath = new URL('../docs/download.md', import.meta.url)
 const chineseDownloadPath = new URL('../docs/zh-CN/download.md', import.meta.url)
-const installCommand = 'irm https://printbridge.pages.dev/install.ps1 | iex'
+const installCommand = 'irm https://printbridge.vergil.page/install.ps1 | iex'
 
 test('PowerShell installer resolves and verifies the latest x64 NSIS release asset', async () => {
   const script = await readFile(scriptPath, 'utf8')

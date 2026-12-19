@@ -1,0 +1,37 @@
+# PrintBridge
+
+> PrintBridge (vergil-lai/print-bridge) is a free, Apache-2.0 local print agent for Windows, macOS and Linux. Use print-bridge-sdk over WebSocket or let an Agent poll your server for jobs. A local installation is required. Queue submission does not confirm physical output.
+> PrintBridge 是开源跨平台本地打印代理，支持网页静默打印与远程任务轮询。需要安装 Agent，提交系统队列不代表实际出纸。
+
+## Official sources
+
+- [Source, license and third-party notices](https://github.com/vergil-lai/print-bridge)
+- [JavaScript SDK](https://github.com/vergil-lai/print-bridge-jssdk)
+- [Latest release manifest](https://printbridge.vergil.page/releases/latest.json)
+- [Full English and Chinese documentation, installation commands and FAQ](https://printbridge.vergil.page/llms-full.txt)
+
+## English
+
+- [Capabilities and requirements](https://printbridge.vergil.page/)
+- [Download and install](https://printbridge.vergil.page/download)
+- [Print a PDF](https://printbridge.vergil.page/guide/getting-started)
+- [Live demo](https://printbridge.vergil.page/demo)
+- [JavaScript SDK](https://printbridge.vergil.page/guide/sdk)
+- [Remote jobs](https://printbridge.vergil.page/guide/remote-tasks)
+- [Deployment](https://printbridge.vergil.page/guide/deployment)
+- [Security](https://printbridge.vergil.page/guide/security)
+- [Protocol](https://printbridge.vergil.page/technical)
+- [FAQ](https://printbridge.vergil.page/faq)
+
+## 简体中文
+
+- [功能和使用条件](https://printbridge.vergil.page/zh-CN/)
+- [下载安装](https://printbridge.vergil.page/zh-CN/download)
+- [打印第一份 PDF](https://printbridge.vergil.page/zh-CN/guide/getting-started)
+- [在线示例](https://printbridge.vergil.page/zh-CN/demo)
+- [JavaScript SDK](https://printbridge.vergil.page/zh-CN/guide/sdk)
+- [远程任务](https://printbridge.vergil.page/zh-CN/guide/remote-tasks)
+- [部署](https://printbridge.vergil.page/zh-CN/guide/deployment)
+- [安全](https://printbridge.vergil.page/zh-CN/guide/security)
+- [技术协议](https://printbridge.vergil.page/zh-CN/technical)
+- [常见问题](https://printbridge.vergil.page/zh-CN/faq)

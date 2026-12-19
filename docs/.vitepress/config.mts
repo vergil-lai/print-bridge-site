@@ -1,39 +1,13 @@
 import { defineConfig } from "vitepress";
-
-const siteUrl = "https://printbridge.pages.dev";
-const siteImage = `${siteUrl}/screenshots/1.png`;
-
-function urlPathFromRelativePath(relativePath: string) {
-  if (relativePath === "index.md") return "";
-  if (relativePath.endsWith("/index.md")) {
-    return relativePath.replace(/index\.md$/, "");
-  }
-
-  return relativePath.replace(/\.md$/, ".html");
-}
-
-function canonicalUrl(relativePath: string) {
-  const path = urlPathFromRelativePath(relativePath);
-
-  return path ? `${siteUrl}/${path}` : `${siteUrl}/`;
-}
-
-function alternatePath(relativePath: string, locale: "en" | "zh-CN") {
-  const withoutLocale = relativePath.replace(/^zh-CN\//, "");
-
-  if (locale === "zh-CN") {
-    return withoutLocale === "index.md"
-      ? "zh-CN/index.md"
-      : `zh-CN/${withoutLocale}`;
-  }
-
-  return withoutLocale;
-}
+import { canonicalUrl, siteImage, siteUrl, structuredData, writeGuideBundle } from "./seo";
+import release from "../public/releases/latest.json";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "PrintBridge",
   description: "开源本机打印 Agent，让 Web 应用稳定下发静默打印",
+  cleanUrls: true,
+  buildEnd: writeGuideBundle,
   sitemap: {
     hostname: siteUrl,
   },
@@ -52,8 +26,15 @@ export default defineConfig({
       pageData.frontmatter.description ||
       "PrintBridge is an open-source local print agent for web applications.";
     const url = canonicalUrl(pageData.relativePath);
-    const enUrl = canonicalUrl(alternatePath(pageData.relativePath, "en"));
-    const zhUrl = canonicalUrl(alternatePath(pageData.relativePath, "zh-CN"));
+    const relativePath = pageData.relativePath.replace(/^zh-CN\//, "");
+    const enUrl = canonicalUrl(relativePath);
+    const zhUrl = canonicalUrl("zh-CN/" + relativePath);
+
+    const lang = url === zhUrl ? "zh-CN" : "en";
+    const imageAlt = lang === "en" ? "PrintBridge printer settings" : "PrintBridge 打印机设置";
+    if (pageData.relativePath.endsWith("download.md")) {
+      pageData.frontmatter.releaseVersion = release.version;
+    }
 
     pageData.frontmatter.head ??= [];
     pageData.frontmatter.head.push(
@@ -61,16 +42,22 @@ export default defineConfig({
       ["link", { rel: "alternate", hreflang: "en", href: enUrl }],
       ["link", { rel: "alternate", hreflang: "zh-CN", href: zhUrl }],
       ["link", { rel: "alternate", hreflang: "x-default", href: enUrl }],
+      ["script", { type: "application/ld+json" }, structuredData(url, lang, pageData.title, description)],
       ["meta", { property: "og:type", content: "website" }],
+      ["meta", { property: "og:locale", content: lang === "en" ? "en_US" : "zh_CN" }],
       ["meta", { property: "og:site_name", content: "PrintBridge" }],
       ["meta", { property: "og:title", content: title }],
       ["meta", { property: "og:description", content: description }],
       ["meta", { property: "og:url", content: url }],
       ["meta", { property: "og:image", content: siteImage }],
+      ["meta", { property: "og:image:width", content: "960" }],
+      ["meta", { property: "og:image:height", content: "680" }],
+      ["meta", { property: "og:image:alt", content: imageAlt }],
       ["meta", { name: "twitter:card", content: "summary_large_image" }],
       ["meta", { name: "twitter:title", content: title }],
       ["meta", { name: "twitter:description", content: description }],
       ["meta", { name: "twitter:image", content: siteImage }],
+      ["meta", { name: "twitter:image:alt", content: imageAlt }],
     );
   },
   locales: {
@@ -119,7 +106,10 @@ export default defineConfig({
             },
             {
               text: "Reference",
-              items: [{ text: "Technical Docs", link: "/technical" }],
+              items: [
+                { text: "Technical Docs", link: "/technical" },
+                { text: "FAQ", link: "/faq" },
+              ],
             },
           ],
         },
@@ -167,7 +157,10 @@ export default defineConfig({
             },
             {
               text: "技术参考",
-              items: [{ text: "技术文档", link: "/zh-CN/technical" }],
+              items: [
+                { text: "技术文档", link: "/zh-CN/technical" },
+                { text: "常见问题", link: "/zh-CN/faq" },
+              ],
             },
           ],
         },

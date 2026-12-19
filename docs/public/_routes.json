@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/brand/*", "/screenshots/*", "/demo/*", "/vp-icons.css", "/hashmap.json", "/install.ps1"]
+}

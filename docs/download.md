@@ -1,5 +1,6 @@
 ---
 aside: false
+titleTemplate: false
 description: Download PrintBridge for Windows, macOS, and Linux, including installers for enterprise local printing and remote print task deployment.
 ---
 
@@ -7,9 +8,9 @@ description: Download PrintBridge for Windows, macOS, and Linux, including insta
 import DownloadOptions from './.vitepress/theme/components/DownloadOptions.vue'
 </script>
 
-# Download PrintBridge
+# Download PrintBridge for Windows, macOS and Linux
 
-The current stable release is v0.2.0. Choose a product, platform, and architecture.
+Choose **Desktop** for a workstation or **Linux Headless** for a print server without a graphical desktop. After installation, [print a test PDF](./guide/getting-started.md) or [set up automatic order printing](./guide/remote-tasks.md).
 
 <DownloadOptions />
 
@@ -28,7 +29,7 @@ winget install --id Vergil.PrintBridge --exact
 Run the following command in PowerShell to download, verify, and install the latest x64 version:
 
 ```powershell
-irm https://printbridge.pages.dev/install.ps1 | iex
+irm https://printbridge.vergil.page/install.ps1 | iex
 ```
 
 ### Homebrew (macOS)
@@ -46,12 +47,12 @@ Add the PrintBridge repository and signing key before the first installation:
 sudo install -d -m 0755 /etc/apt/keyrings
 
 curl -fsSL \
-  https://printbridge.pages.dev/apt/printbridge-archive-keyring.gpg \
+  https://printbridge.vergil.page/apt/printbridge-archive-keyring.gpg \
   | sudo tee /etc/apt/keyrings/printbridge.gpg >/dev/null
 
 sudo tee /etc/apt/sources.list.d/printbridge.sources >/dev/null <<'EOF'
 Types: deb
-URIs: https://printbridge.pages.dev/apt
+URIs: https://printbridge.vergil.page/apt
 Suites: stable
 Components: main
 Signed-By: /etc/apt/keyrings/printbridge.gpg
@@ -79,7 +80,7 @@ The repository signing key fingerprint is `7D9F6986BAD473CE95B1FDA55B1B363C885CD
 Add the PrintBridge repository before the first installation:
 
 ```bash
-curl -fsSL https://printbridge.pages.dev/rpm/printbridge.repo \
+curl -fsSL https://printbridge.vergil.page/rpm/printbridge.repo \
   | sudo tee /etc/yum.repos.d/printbridge.repo >/dev/null
 
 sudo dnf makecache

@@ -2,9 +2,9 @@
 description: 使用 print-bridge-sdk 在浏览器应用中连接本机 PrintBridge Agent，下发 PDF、图片、Office、HTML、raw 指令和批量打印任务。
 ---
 
-# SDK 接入
+# JavaScript 静默打印 SDK 接入指南
 
-`print-bridge-sdk` 是 PrintBridge 的浏览器端 JSSDK。它连接用户电脑上的 PrintBridge Agent，并通过 WebSocket 下发打印任务。
+`print-bridge-sdk` 是 PrintBridge 的浏览器端 JavaScript SDK，通过 WebSocket 下发打印任务。调用 `connect()` 前，先[安装 Agent 并选择打印机](./getting-started.md)，再[将业务页面的 Origin 加入白名单](./security.md)。可用[在线示例](../demo.md)核对打印机和纸张选项。
 
 ## 安装
 

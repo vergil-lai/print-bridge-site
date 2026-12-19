@@ -2,21 +2,19 @@
 description: Get started with PrintBridge by installing the local Agent, configuring printer and allowlists, installing the SDK, and sending the first print job.
 ---
 
-# Quick Start
+# How to Print a PDF Silently from a Web App
 
-This page walks from installation to the first print job, helping you confirm that the PrintBridge Agent, allowlists, and SDK are connected correctly.
+Install the local Agent and allow your web app’s origin. Then use `print-bridge-sdk` to send a PDF to the default printer without a browser print dialog. You can also test the connection in the [live demo](../demo.md).
 
-## Why PrintBridge
+## Which printing method fits my web app?
 
-Modern browsers cannot directly access local printers.
+| Scenario | Method | How it works |
+| --- | --- | --- |
+| A user previews a page and chooses a printer | `window.print()` | The browser opens its print dialog. |
+| A cashier completes a sale or a warehouse operator scans an order | [PrintBridge JavaScript SDK](./sdk.md) | The page sends a job over WebSocket to an installed Agent. The Agent submits it to the selected printer without a dialog. |
+| A store prints new orders even when the web app is closed | [PrintBridge remote tasks](./remote-tasks.md) | The Agent polls your server over HTTP, prints each job and reports its status. |
 
-PrintBridge provides a secure local agent between your web application and printers.
-
-### How It Differs from Traditional Web Printing Controls
-
-PrintBridge is not a traditional Web printing control. C-Lodop / Lodop is better at print design, form printing, tables, barcodes, and printing page content; PrintBridge focuses on being an open-source local print agent, remote task polling, raw commands, CLI operations, and private integration.
-
-If your business system already generates PDF, images, Office files, or device commands such as ESC/POS, TSPL, ZPL, EPL, and PCL, PrintBridge is more like a stable, auditable, and customizable local print bridge.
+The steps below use the JavaScript SDK. If you already use C-Lodop or QZ Tray, check the [migration FAQ](../faq.md) before adapting your templates.
 
 ### How It Works
 
@@ -93,6 +91,8 @@ yarn add print-bridge-sdk
 
 ## 5. Send the First Print Job
 
+This code sends one copy of the [sample A4 PDF](https://printbridge.vergil.page/demo/printbridge-a4-sample.pdf) to your default printer. Check the selected printer and paper before running it.
+
 ```ts
 import { PrintBridgeClient } from 'print-bridge-sdk';
 
@@ -105,13 +105,8 @@ await client.connect();
 
 await client.print({
   type: 'pdf',
-  printerName: 'Label Printer',
-  fileUrl: 'https://example.com/label.pdf',
+  fileUrl: 'https://printbridge.vergil.page/demo/printbridge-a4-sample.pdf',
   copies: 1,
-  paper: {
-    widthMm: 60,
-    heightMm: 40,
-  },
 });
 ```
 

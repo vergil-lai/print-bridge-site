@@ -2,13 +2,13 @@
 description: 在仓库、门店和工位部署 PrintBridge Desktop 或 Linux Headless，使用 CLI、systemd、白名单和远程任务完成运维。
 ---
 
-# 部署与配置
+# Windows、macOS 和 Linux 打印代理部署指南
 
 PrintBridge 适合仓库、门店、生产工位等需要稳定静默打印的场景。业务系统可以通过 JSSDK 连接本机 WebSocket，也可以让 Agent 主动拉取远程任务。
 
 ## 选择产品
 
-v0.2.0 提供两个互斥产品：
+PrintBridge 提供两个互斥产品：
 
 | 产品 | 平台 | 运行方式 |
 | --- | --- | --- |

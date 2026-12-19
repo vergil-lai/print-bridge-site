@@ -1,12 +1,14 @@
 ---
-description: PrintBridge v0.2.0 technical reference for the Desktop/Headless architecture, WebSocket protocol, local IPC, CLI, configuration, and printing boundaries.
+description: PrintBridge technical reference for the Desktop/Headless architecture, WebSocket protocol, local IPC, CLI, configuration, and printing boundaries.
 ---
 
-# Technical Reference
+# Print Agent Architecture and WebSocket Protocol
 
-## v0.2.0 Architecture
+This reference covers the shared Desktop and Linux Headless architecture. See [Downloads](./download.md) for the current release and installers.
 
-PrintBridge v0.2.0 uses a Cargo workspace that separates models, functional commands, runtime capabilities, and final products:
+## Desktop and Headless Architecture
+
+PrintBridge uses a Cargo workspace that separates models, functional commands, runtime capabilities, and final products:
 
 ```text
 PrintBridge/

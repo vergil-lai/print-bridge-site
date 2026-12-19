@@ -2,9 +2,9 @@
 description: Integrate print-bridge-sdk in browser applications to connect to the local PrintBridge Agent and submit PDF, image, Office, HTML, raw, or batch print jobs.
 ---
 
-# SDK Integration
+# JavaScript SDK for Silent Printing
 
-`print-bridge-sdk` is the browser-side JSSDK for PrintBridge. It connects to the PrintBridge Agent on the user's computer and sends print jobs over WebSocket.
+`print-bridge-sdk` lets a web app send print jobs to PrintBridge over WebSocket. Before calling `connect()`, [install the Agent and select a printer](./getting-started.md), then [allow your web app’s origin](./security.md). Use the [live demo](../demo.md) to check the printer and paper sizes.
 
 ## Installation
 

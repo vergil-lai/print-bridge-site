@@ -2,13 +2,13 @@
 description: Deploy PrintBridge Desktop or Linux Headless with the CLI, systemd, allowlists, and remote task polling.
 ---
 
-# Deployment and Configuration
+# Deploy the Print Agent on Windows, macOS and Linux
 
 PrintBridge is designed for stable silent printing in warehouses, stores, and production stations. A business system can connect to the local WebSocket through the JSSDK, or the Agent can poll a remote task service.
 
 ## Choose a Product
 
-v0.2.0 ships two mutually exclusive products:
+PrintBridge ships two mutually exclusive products:
 
 | Product | Platform | Runtime model |
 | --- | --- | --- |

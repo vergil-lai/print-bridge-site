@@ -1,14 +1,14 @@
 ---
-title: PrintBridge - 开源 Web 静默打印代理
+title: PrintBridge - 开源跨平台 Web 静默打印解决方案
 titleTemplate: false
 layout: home
 heroCarousel: true
-description: PrintBridge 是连接 Web 应用与本地打印机的开源打印代理，支持 SDK 静默打印、远程任务轮询、raw 指令、配置导入导出和企业私有化部署。
+description: PrintBridge 是开源的本地打印代理。ERP、WMS 和收银系统可通过 JavaScript SDK 静默打印 PDF、HTML、Office 文档、小票和标签，支持 Windows、macOS 和 Linux。
 
 hero:
     name: "PrintBridge"
-    text: "一个连接 Web 应用与本地打印机的开源打印代理，让网页系统实现静默打印。"
-    tagline: 运行在用户电脑上的开源本机打印 Agent。受信任的 ERP、WMS、OMS 或收银系统可以通过 SDK 连接本机 Agent，把 PDF、图片、Office 文件和 raw 指令提交到系统打印队列。
+    text: "让 Web 应用直接打印单据、小票和标签"
+    tagline: PrintBridge 是适用于 Windows、macOS 和 Linux 的开源本地打印代理。受信任的网页可通过 JavaScript SDK 静默打印，无需逐单确认打印对话框。
     actions:
         - theme: brand
           text: 下载 PrintBridge
@@ -18,16 +18,35 @@ hero:
           link: /zh-CN/demo
 
 features:
-    - title: 本机 Agent
-      details: PrintBridge 常驻用户电脑，负责接收任务、校验来源、下载或转换文件，并提交到系统打印队列。
-    - title: 浏览器 JSSDK
-      details: Web 页面通过 print-bridge-sdk 连接本机 WebSocket 服务，下发单个或批量打印任务。
-    - title: 多种打印格式
-      details: 支持 PDF、PNG/JPEG 图片、Office 文件，以及 ESC/POS、TSPL、ZPL、EPL、PCL 等 raw 指令。
-    - title: Desktop 与 Headless
-      details: 提供 Windows、macOS、Linux Desktop，以及自动接入 systemd 的 Linux Headless 产品；两者共用 CLI，但不能同时安装。
-    - title: 远程打印任务
-      details: 业务服务器集中生成任务，本机 Agent 定时拉取、下载、排队打印，并把 accepted、success 或 failed 状态回报给服务器。
-    - title: 开源可私有化
-      details: 可自托管、可审计、可二次集成，适合接入企业自有 ERP、WMS、OMS 或收银系统。
+    - title: 网页直接打印
+      details: 用户在 ERP、WMS 或收银系统中操作时，print-bridge-sdk 通过 WebSocket 连接本机 Agent。可指定打印机、纸张和份数。
+      link: /zh-CN/guide/getting-started
+      linkText: 打印第一份 PDF
+    - title: 远程任务轮询
+      details: 业务服务器生成任务，门店或仓库的 Agent 主动拉取文件并回报状态。适合没有人操作浏览器的工位。
+      link: /zh-CN/guide/remote-tasks
+      linkText: 查看任务接口
+    - title: 桌面与无桌面部署
+      details: 普通工位使用 Desktop。Linux 专用打印主机可用 systemd 管理 Headless 服务。两种版本共用 CLI，同一台机器只能安装其中一种。
+      link: /zh-CN/guide/deployment
+      linkText: 选择部署方式
 ---
+
+## PrintBridge 可以打印哪些内容？
+
+| 业务场景 | 格式 | 运行条件 |
+| --- | --- | --- |
+| 订单、面单、报表 | PDF、PNG、JPEG | 本机配置打印机和驱动，Linux 需启用 CUPS |
+| 网页和模板 | HTML 网址、内联 HTML | Agent 用浏览器渲染为 PDF，页面和资源须可通过公网 HTTP(S) 访问 |
+| 办公文档 | DOCX、XLSX、PPTX | Windows 使用 Microsoft Office、WPS 或 LibreOffice，macOS 和 Linux 使用 LibreOffice |
+| 收银小票、仓库标签 | ESC/POS、TSPL、ZPL、EPL、PCL | 业务系统生成原始指令，打印机须支持对应指令集 |
+
+[查看 JavaScript 调用示例](./guide/sdk.md) · [检查运行环境](./guide/deployment.md)
+
+## 接入前需要确认什么？
+
+- **安装与权限**　在能访问打印机的电脑上[安装 Agent](./download.md)。通过浏览器打印时，只将可信页面的 Origin 加入[白名单](./guide/security.md)。
+- **打印结果**　`queued` 表示 Agent 已接收任务。`submitted` 和远程任务的 `success` 表示已提交系统打印队列，无法据此确认实际出纸。
+- **许可与部署**　PrintBridge 免费开源，采用 Apache-2.0 许可证，可部署在企业自己的设备上。[查看 GitHub 源码与许可](https://github.com/vergil-lai/print-bridge)
+
+还有接入、选型或故障排查问题？请查看[常见问题](./faq.md)。

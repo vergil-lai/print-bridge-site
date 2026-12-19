@@ -2,7 +2,7 @@
 description: Understand PrintBridge security boundaries, including Origin allowlists, IP allowlists, service port exposure, and business-system authorization.
 ---
 
-# Security Boundaries
+# Web Printing Security and Origin Allowlists
 
 PrintBridge runs on the user's local machine and can access local printers. Deployment must only grant printing capability to trusted systems.
 

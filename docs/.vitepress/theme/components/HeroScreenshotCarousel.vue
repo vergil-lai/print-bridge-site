@@ -1,40 +1,43 @@
 <script setup lang="ts">
+import { useData } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-const slides = [
+const { lang } = useData()
+const isZh = computed(() => lang.value === 'zh-CN')
+const slides = computed(() => [
   {
     src: '/screenshots/1.png',
-    alt: 'PrintBridge 设置页面截图'
+    alt: isZh.value ? 'PrintBridge 设置页面截图' : 'PrintBridge settings'
   },
   {
     src: '/screenshots/2.png',
-    alt: 'PrintBridge 远程任务页面截图'
+    alt: isZh.value ? 'PrintBridge 远程任务页面截图' : 'PrintBridge remote print tasks'
   },
   {
     src: '/screenshots/3.png',
-    alt: 'PrintBridge 网站白名单页面截图'
+    alt: isZh.value ? 'PrintBridge 网站白名单页面截图' : 'PrintBridge origin allowlist'
   },
   {
     src: '/screenshots/4.png',
-    alt: 'PrintBridge IP 白名单页面截图'
+    alt: isZh.value ? 'PrintBridge IP 白名单页面截图' : 'PrintBridge IP allowlist'
   }
-]
+])
 
 const current = ref(0)
 let timer: ReturnType<typeof window.setInterval> | undefined
 
-const activeSlide = computed(() => slides[current.value])
+const activeSlide = computed(() => slides.value[current.value])
 
 function goTo(index: number) {
   current.value = index
 }
 
 function next() {
-  current.value = (current.value + 1) % slides.length
+  current.value = (current.value + 1) % slides.value.length
 }
 
 function previous() {
-  current.value = (current.value + slides.length - 1) % slides.length
+  current.value = (current.value + slides.value.length - 1) % slides.value.length
 }
 
 function start() {
@@ -56,7 +59,7 @@ onBeforeUnmount(stop)
 <template>
   <section
     class="HeroScreenshotCarousel"
-    aria-label="PrintBridge 界面截图"
+    :aria-label="isZh ? 'PrintBridge 界面截图' : 'PrintBridge screenshots'"
     @mouseenter="stop"
     @mouseleave="start"
     @focusin="stop"
@@ -73,21 +76,21 @@ onBeforeUnmount(stop)
         draggable="false"
       >
 
-      <button class="nav prev" type="button" aria-label="上一张截图" @click="previous">
+      <button class="nav prev" type="button" :aria-label="isZh ? '上一张截图' : 'Previous screenshot'" @click="previous">
         &lt;
       </button>
-      <button class="nav next" type="button" aria-label="下一张截图" @click="next">
+      <button class="nav next" type="button" :aria-label="isZh ? '下一张截图' : 'Next screenshot'" @click="next">
         &gt;
       </button>
     </div>
 
-    <div class="dots" aria-label="选择截图">
+    <div class="dots" :aria-label="isZh ? '选择截图' : 'Select screenshot'">
       <button
         v-for="(slide, index) in slides"
         :key="slide.src"
         class="dot"
         type="button"
-        :aria-label="`查看${slide.alt}`"
+        :aria-label="isZh ? `查看${slide.alt}` : `View ${slide.alt}`"
         :aria-current="index === current"
         @click="goTo(index)"
       />

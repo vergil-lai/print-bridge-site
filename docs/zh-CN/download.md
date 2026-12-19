@@ -1,5 +1,6 @@
 ---
 aside: false
+titleTemplate: false
 description: 下载 PrintBridge，支持 Windows、macOS 和 Linux 安装包，用于企业 Web 应用本机静默打印和远程打印任务部署。
 ---
 
@@ -7,9 +8,9 @@ description: 下载 PrintBridge，支持 Windows、macOS 和 Linux 安装包，�
 import DownloadOptions from '../.vitepress/theme/components/DownloadOptions.vue'
 </script>
 
-# 下载 PrintBridge
+# 下载 PrintBridge（Windows、macOS 和 Linux）
 
-当前稳定版本为 v0.2.0。请选择产品、平台和架构进行下载。
+Windows、macOS 和 Linux 桌面工位选择 **Desktop**，无图形界面的 Linux 打印服务器选择 **Linux Headless**。安装后可[试打一份 PDF](./guide/getting-started.md)，或[配置订单自动打印](./guide/remote-tasks.md)。
 
 <DownloadOptions />
 
@@ -28,7 +29,7 @@ winget install --id Vergil.PrintBridge --exact
 在 PowerShell 中运行以下命令，下载、校验并安装最新的 x64 版本：
 
 ```powershell
-irm https://printbridge.pages.dev/install.ps1 | iex
+irm https://printbridge.vergil.page/install.ps1 | iex
 ```
 
 ### Homebrew（macOS）
@@ -46,12 +47,12 @@ brew install --cask printbridge
 sudo install -d -m 0755 /etc/apt/keyrings
 
 curl -fsSL \
-  https://printbridge.pages.dev/apt/printbridge-archive-keyring.gpg \
+  https://printbridge.vergil.page/apt/printbridge-archive-keyring.gpg \
   | sudo tee /etc/apt/keyrings/printbridge.gpg >/dev/null
 
 sudo tee /etc/apt/sources.list.d/printbridge.sources >/dev/null <<'EOF'
 Types: deb
-URIs: https://printbridge.pages.dev/apt
+URIs: https://printbridge.vergil.page/apt
 Suites: stable
 Components: main
 Signed-By: /etc/apt/keyrings/printbridge.gpg
@@ -79,7 +80,7 @@ sudo apt install print-bridge-server
 首次安装时添加 PrintBridge 软件源：
 
 ```bash
-curl -fsSL https://printbridge.pages.dev/rpm/printbridge.repo \
+curl -fsSL https://printbridge.vergil.page/rpm/printbridge.repo \
   | sudo tee /etc/yum.repos.d/printbridge.repo >/dev/null
 
 sudo dnf makecache

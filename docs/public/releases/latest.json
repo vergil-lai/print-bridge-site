@@ -1,49 +1,49 @@
 {
-  "version": "0.2.0",
-  "notes": "See the assets to download and install this version.",
-  "pub_date": "2026-07-12T19:24:33.974Z",
+  "version": "0.2.7",
+  "notes": "本次更新主要修复 Windows 自定义纸张打印问题，并改进打印配置校验与构建兼容性。\r\n- 修复 Windows 自定义纸张尺寸未正确传递的问题，改善测试打印内容居中偏移、跨分页线的异常。[#12](https://github.com/vergil-lai/print-bridge/issues/12)\r\n- 改为读取驱动真实纸型，并校验物理纸张尺寸与方向；配置不匹配时明确提示，避免按错误尺寸缩放打印。\r\n- 统一测试页、PDF、图片、HTML 和 Office 文件的 Windows 选纸逻辑。\r\n- 改进纸型枚举的缓冲区安全性，支持数据变化时安全重试。\r\n- 修复 Rust 1.99 下的 Clippy 构建兼容问题。\r\n使用 Windows 自定义纸张时，请先在打印机驱动中配置对应纸型和方向，再填写 PrintBridge 的纸张尺寸。",
+  "pub_date": "2026-10-13T04:10:44.161Z",
   "platforms": {
     "windows-x86_64-nsis": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_x64-setup.exe"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_x64-setup.exe"
     },
     "windows-x86_64-msi": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_x64_en-US.msi"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_x64_en-US.msi"
     },
     "darwin-aarch64-dmg": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_aarch64.dmg"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_aarch64.dmg"
     },
     "darwin-x86_64-dmg": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_x64.dmg"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_x64.dmg"
     },
     "linux-x86_64-deb": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_amd64.deb"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_amd64.deb"
     },
     "linux-x86_64-rpm": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge-0.2.0-1.x86_64.rpm"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge-0.2.7-1.x86_64.rpm"
     },
     "linux-x86_64-appimage": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_amd64.AppImage"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_amd64.AppImage"
     },
     "linux-aarch64-deb": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_arm64.deb"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_arm64.deb"
     },
     "linux-aarch64-rpm": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge-0.2.0-1.aarch64.rpm"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge-0.2.7-1.aarch64.rpm"
     },
     "linux-aarch64-appimage": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/PrintBridge_0.2.0_aarch64.AppImage"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/PrintBridge_0.2.7_aarch64.AppImage"
     },
     "linux-headless-x86_64-deb": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/print-bridge-server_0.2.0_amd64.deb"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/print-bridge-server_0.2.7_amd64.deb"
     },
     "linux-headless-x86_64-rpm": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/print-bridge-server-0.2.0-1.x86_64.rpm"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/print-bridge-server-0.2.7-1.x86_64.rpm"
     },
     "linux-headless-aarch64-deb": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/print-bridge-server_0.2.0_arm64.deb"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/print-bridge-server_0.2.7_arm64.deb"
     },
     "linux-headless-aarch64-rpm": {
-      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.0/print-bridge-server-0.2.0-1.aarch64.rpm"
+      "url": "https://github.com/vergil-lai/print-bridge/releases/download/printbridge-v0.2.7/print-bridge-server-0.2.7-1.aarch64.rpm"
     }
   }
 }

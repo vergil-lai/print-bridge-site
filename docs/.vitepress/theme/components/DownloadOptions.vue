@@ -35,9 +35,8 @@ interface DownloadItem {
 }
 
 const manifest = ref<LatestManifest | null>(null)
-const loading = ref(true)
 const loadError = ref('')
-const { lang } = useData()
+const { lang, frontmatter } = useData()
 const isZh = computed(() => lang.value === 'zh-CN')
 
 const products = computed(() => [
@@ -131,7 +130,7 @@ const visibleProducts = computed(() =>
 )
 
 const versionLabel = computed(() =>
-  manifest.value?.version ? `v${manifest.value.version}` : isZh.value ? '获取中' : 'Loading'
+  `v${manifest.value?.version ?? frontmatter.value.releaseVersion}`
 )
 const publishDateLabel = computed(() => {
   if (!manifest.value?.pub_date) return ''
@@ -158,8 +157,6 @@ onMounted(async () => {
     manifest.value = (await response.json()) as LatestManifest
   } catch (error) {
     loadError.value = error instanceof Error ? error.message : '无法获取最新版本'
-  } finally {
-    loading.value = false
   }
 })
 </script>
@@ -169,7 +166,9 @@ onMounted(async () => {
     <div class="download-head">
       <div>
         <p class="eyebrow">
-          {{ isZh ? '最新版本' : 'Latest version' }}
+          {{ manifest
+            ? (isZh ? '最新版本' : 'Latest release')
+            : (isZh ? '文档构建时的版本' : 'Release at build time') }}
           <span v-if="publishDateLabel" class="publish-date">
             {{ isZh ? '发布日期' : 'Published' }} {{ publishDateLabel }}
           </span>
@@ -187,9 +186,6 @@ onMounted(async () => {
           ? `暂时无法读取最新版本信息：${loadError}。下面按钮会先跳转到最新 Release 页面。`
           : `Unable to read the latest version: ${loadError}. The buttons below will open the latest Release page first.`
       }}
-    </p>
-    <p v-else-if="loading" class="download-muted">
-      {{ isZh ? '正在读取最新版本信息...' : 'Loading latest version...' }}
     </p>
 
     <section v-for="product in visibleProducts" :key="product.name" class="download-product">
@@ -263,14 +259,9 @@ onMounted(async () => {
   font-weight: 600;
 }
 
-.download-muted,
 .download-error {
   margin: 0 0 16px;
-  color: var(--vp-c-text-2);
   font-size: 14px;
-}
-
-.download-error {
   color: var(--vp-c-danger-1);
 }
 
