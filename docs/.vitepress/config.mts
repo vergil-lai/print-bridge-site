@@ -13,6 +13,17 @@ export default defineConfig({
   },
   head: [
     ["link", { rel: "icon", type: "image/png", href: "/brand/app-icon.png" }],
+    // Only redirect new arrivals so switching to English and reloading still work.
+    ["script", {}, `
+      if (location.pathname === "/" &&
+          !document.referrer.startsWith(location.origin + "/") &&
+          performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+        const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+        if (languages.some(lang => /^zh(-|$)/i.test(lang))) {
+          location.replace("/zh-CN/" + location.search + location.hash);
+        }
+      }
+    `],
   ],
   transformPageData(pageData) {
     let title = "PrintBridge";
